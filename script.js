@@ -2,7 +2,15 @@ const PROC = {
   "pad": ["User research", "User persona", "Information architecture", "User flows", "Wireframes", "Role-based dashboards", "Interactive prototype"],
   "resto-kita": ["User research", "User persona", "Problem identification", "Customer flow", "Menu, cart & checkout UI", "Admin interface"],
   "nomnom": ["Problem selection", "Ideation (HMW, SCAMPER)", "Persona", "Interviews & observation", "Validation", "Concept refinement", "Interface design"],
-  "gears-up": ["Content structure", "Navigation", "Page layouts", "Visual components"]
+  "gears-up": ["Content structure", "Navigation", "Page layouts", "Visual components"],
+  "urban-drive": ["Concept & environment blocking", "Low-poly asset modeling", "Vehicle rigging & path animation", "3-camera marker choreography", "Lighting & EEVEE rendering"],
+  "obstacle-adventure": [
+    "Project scoping & 4-member timeline planning",
+    "Environment & forest terrain level design",
+    "Start & Finish UI screen design",
+    "Game state & UI flow logic implementation",
+    "Cross-role integration & playtesting"
+  ]
 };
 
 const ICONS = {
@@ -84,6 +92,67 @@ const P = [
     features: ["User login and authentication", "Book collection listing", "Add new books", "View saved book information", "Edit book details", "Delete book records"],
     stack: ["PHP", "Laravel", "Blade", "Vue.js", "CSS", "JavaScript", "Docker"], shots: ["Login page", "Book collection list", "Add / edit form", "Book management interface"], showTitle: "Design & Implementation Showcase",
     links: [["GitHub", "https://github.com/nadhirafas/uts-pl-24535556SV24264/tree/main"]], note: "Runs locally with an integrated frontend and backend."
+  },
+  {
+    id: "urban-drive", origin: "Course project", ctx: "3D Computer Graphics", n: "07", t: "Urban Drive", sub: "Stylized 3D Motion Animation", cat: "3D & Motion · Blender Animation", type: "3d", role: "3D & Motion Designer", status: "Completed (10s · 240 Frames)",
+    blurb: "A 10-second (240-frame) stylized low-poly 3D motion animation created in Blender, featuring custom urban street assets, multi-camera marker transitions, and real-time EEVEE lighting.",
+    over: [
+      "Urban Drive is a 10-second (240-frame, 24 fps) stylized low-poly 3D motion animation built in Blender. The project explores environmental storytelling, vehicle motion, and multi-camera cinematography inside a vibrant urban street scene.",
+      "Every element in the environment—from the purple hatchback car, streetlights, and traffic signals to the low-poly trees, park benches, and city skyline silhouettes—was modeled and arranged to create visual depth and cohesive atmospheric lighting."
+    ],
+    challenge: "Creating a dynamic sense of speed and spatial storytelling within a compact 10-second loop required careful pacing, smooth vehicle animation, and seamless camera transitions across multiple viewpoints without jarring cuts.",
+    contrib: [
+      "Modeled modular low-poly urban props, trees, road markings, and the signature purple vehicle in Blender.",
+      "Animated vehicle movement along the city street across a 240-frame timeline.",
+      "Choreographed dynamic camera cuts using 3 camera markers (street-level tracking, elevated front chase, and isometric rear-quarter view).",
+      "Configured real-time shadows, emissive headlights/traffic lights, and atmospheric sky lighting using Blender's EEVEE render engine."
+    ],
+    features: [
+      "Custom stylized low-poly urban environment & vehicle assets",
+      "240-frame (10-second) smooth motion sequence at 24 fps",
+      "Multi-camera marker switching across 3 cinematic angles",
+      "Real-time lighting, shadows & emissive shaders in Blender EEVEE"
+    ],
+    stack: ["Blender", "EEVEE Render Engine", "3D Modeling", "Keyframe Animation", "Multi-Camera Rigging"],
+    shots: ["Final rendered animation (10s)", "Camera 1 · Street-level tracking", "Camera 2 · High-angle front chase", "Camera 3 · Isometric rear-quarter"],
+    showTitle: "Animation & Camera Angles Showcase",
+    links: [],
+    note: "Rendered in Blender using the EEVEE engine (240 frames · 10 seconds)."
+  },
+  {
+    id: "obstacle-adventure",
+    origin: "Course project",
+    ctx: "Team of 4 · Unreal Engine 5.8",
+    n: "08",
+    t: "Obstacle Adventure",
+    sub: "3D Third-Person Platformer Game",
+    cat: "3D Game Dev · Unreal Engine 5.8",
+    type: "3d",
+    role: "Project Manager · Environment & UI/Logic",
+    status: "Completed",
+    blurb: "A 3D third-person obstacle platformer built in Unreal Engine 5.8. Led a 4-member team as Project Manager while co-designing the forest-and-cliff environment and building the Start/Finish UI and game flow logic.",
+    over: [
+      "Obstacle Adventure is a 3D third-person platformer set across rugged mountain ridges, dense forest trails, narrow cliff bridges, checkpoints, and moving platforms built in Unreal Engine 5.8.",
+      "Developed collaboratively by a 4-member team combining environment art, UI design, and gameplay programming to deliver an engaging traversal challenge from the Start screen to the Finish state."
+    ],
+    challenge: "Coordinating a multidisciplinary 4-person game development workflow within course deadlines while ensuring environment scale, platforming difficulty, and UI state transitions worked seamlessly together in Unreal Engine.",
+    contrib: [
+      "Led a 4-member team as Project Manager—defining project timelines, delegating tasks across artists and programmers, and coordinating cross-role integration.",
+      "Co-built the in-game 3D environment alongside the environment artist, shaping forest foliage, rocky cliffs, mountain terrain, and obstacle traversal paths.",
+      "Designed and implemented the Start Game and Finish UI screens along with their underlying Blueprint/game-state flow logic.",
+      "Supported both artist and programmer workflows during asset integration, debugging, and end-to-end playtesting."
+    ],
+    features: [
+      "Stylized Start Game and Finish / Back wooden-themed UI screens with state logic",
+      "Expansive 3D forest, mountain cliff, and narrow-ridge traversal environment",
+      "Interactive checkpoints, moving platforms, and multi-stage obstacle courses",
+      "Real-time HUD featuring health bar and top-right overhead minimap"
+    ],
+    stack: ["Unreal Engine 5.8", "Blueprints Visual Scripting", "3D Environment Design", "Game UI & Logic", "Git LFS"],
+    shots: ["Gameplay & Environment Showcase (Unreal Engine 5.8)"],
+    showTitle: "Gameplay & Environment Showcase",
+    links: [],
+    note: "Built in Unreal Engine 5.8 by a 4-member team (Project Management, Environment Art, UI/Logic, and Gameplay Programming)."
   }
 ];
 
@@ -97,14 +166,40 @@ const SHOTS = {
   "resto-kita": { "layout": "wins", "items": [{ "src": "assets/img/resto-kita/01-customer-menu-browsing.webp", "w": 1280, "h": 2480, "label": "Customer · Menu browsing", "url": "Customer view", "k": "win", "bg": "#3f2623" }, { "src": "assets/img/resto-kita/06-customer-cart.webp", "w": 1280, "h": 2480, "label": "Customer · Cart", "url": "Customer view", "k": "win", "bg": "#3f2623" }, { "src": "assets/img/resto-kita/02-customer-order-list.webp", "w": 1280, "h": 1287, "label": "Customer · Order list (add more)", "url": "Customer view", "k": "win", "bg": "#3f2623" }, { "src": "assets/img/resto-kita/03-customer-checkout-payment.webp", "w": 1280, "h": 1239, "label": "Customer · Checkout & payment", "url": "Customer view", "k": "win", "bg": "#3f2623" }, { "src": "assets/img/resto-kita/04-customer-order-details.webp", "w": 1280, "h": 1464, "label": "Customer · Order details", "url": "Customer view", "k": "win", "bg": "#3f2623" }, { "src": "assets/img/resto-kita/05-admin-order-management.webp", "w": 1280, "h": 932, "label": "Admin · Order management", "url": "Admin view", "k": "win", "bg": "#533379" }] },
   "siyudis": { "layout": "wins", "items": [{ "src": "assets/img/siyudis/01-student-dashboard.webp", "w": 1280, "h": 607, "label": "Student dashboard", "url": "localhost:5173/dashboard", "k": "win", "bg": "#053e74" }, { "src": "assets/img/siyudis/02-staff-administration-dashboard.webp", "w": 1280, "h": 607, "label": "Staff administration dashboard", "url": "localhost:5173/super-admin/dashboard", "k": "win", "bg": "#053e74" }, { "src": "assets/img/siyudis/03-role-management-super-admin.webp", "w": 1280, "h": 607, "label": "Role management (Super Admin)", "url": "localhost:5173/super-admin/management-role", "k": "win", "bg": "#053e74" }, { "src": "assets/img/siyudis/04-kaprodi-dashboard.webp", "w": 1280, "h": 1416, "label": "Head of Study Program dashboard · empty state (design)", "url": "Figma · Kaprodi dashboard", "k": "win", "bg": "#003366" }, { "src": "assets/img/siyudis/05-kadep-dashboard.webp", "w": 1280, "h": 1416, "label": "Head of Department dashboard · empty state (design)", "url": "Figma · Kadep dashboard", "k": "win", "bg": "#003366" }, { "src": "assets/img/siyudis/06-manit-dashboard.webp", "w": 1280, "h": 1416, "label": "Manit dashboard · empty state (design)", "url": "Figma · Manit dashboard", "k": "win", "bg": "#003366" }] },
   "pustaka": { "layout": "wins", "items": [{ "src": "assets/img/pustaka/01-login-page.webp", "w": 1280, "h": 607, "label": "Login page", "url": "localhost:8080", "k": "win", "bg": "#f8f5fb" }, { "src": "assets/img/pustaka/02-add-a-new-book.webp", "w": 1280, "h": 607, "label": "Add a new book", "url": "localhost:8080", "k": "win", "bg": "#f8f5fb" }, { "src": "assets/img/pustaka/03-book-collection-list.webp", "w": 1280, "h": 607, "label": "Book collection list", "url": "localhost:8080", "k": "win", "bg": "#f8f5fb" }, { "src": "assets/img/pustaka/04-collection-after-editing-a-book.webp", "w": 1280, "h": 607, "label": "Collection after editing a book", "url": "localhost:8080", "k": "win", "bg": "#f8f5fb" }] },
-  "nomnom": { "layout": "phones", "items": [{ "src": "assets/img/nomnom/01-ai-picker-start-screen.webp", "w": 414, "h": 1696, "label": "AI Picker · start screen", "url": "", "k": "phone", "bg": "#000000" }, { "src": "assets/img/nomnom/02-ai-recommendation-results.webp", "w": 390, "h": 1272, "label": "AI recommendation results", "url": "", "k": "phone", "bg": "#020000" }, { "src": "assets/img/nomnom/03-canteen-directory.webp", "w": 414, "h": 1650, "label": "Canteen directory", "url": "", "k": "phone", "bg": "#000000" }, { "src": "assets/img/nomnom/04-surprise-me.webp", "w": 390, "h": 1278, "label": "Surprise Me", "url": "", "k": "phone", "bg": "#030000" }] }
+  "nomnom": { "layout": "phones", "items": [{ "src": "assets/img/nomnom/01-ai-picker-start-screen.webp", "w": 414, "h": 1696, "label": "AI Picker · start screen", "url": "", "k": "phone", "bg": "#000000" }, { "src": "assets/img/nomnom/02-ai-recommendation-results.webp", "w": 390, "h": 1272, "label": "AI recommendation results", "url": "", "k": "phone", "bg": "#020000" }, { "src": "assets/img/nomnom/03-canteen-directory.webp", "w": 414, "h": 1650, "label": "Canteen directory", "url": "", "k": "phone", "bg": "#000000" }, { "src": "assets/img/nomnom/04-surprise-me.webp", "w": 390, "h": 1278, "label": "Surprise Me", "url": "", "k": "phone", "bg": "#030000" }] },
+  "urban-drive": {
+    "layout": "wins",
+    "items": [
+      { "src": "assets/img/urban-drive/urban-drive.mkv", "poster": "assets/img/urban-drive/kamera-1.png", "w": 1920, "h": 1080, "label": "Final Render · 10s (240 Frames · EEVEE)", "url": "Blender · Render Output (MP4)", "k": "video", "bg": "#1a1428" },
+      { "src": "assets/img/urban-drive/kamera-1.png", "w": 1920, "h": 1080, "label": "Camera 1 · Street-Level Tracking Shot", "url": "Camera Marker 01", "k": "win", "bg": "#1a1428" },
+      { "src": "assets/img/urban-drive/kamera-2.png", "w": 1920, "h": 1080, "label": "Camera 2 · High-Angle Front Chase Shot", "url": "Camera Marker 02", "k": "win", "bg": "#1a1428" },
+      { "src": "assets/img/urban-drive/kamera-3.png", "w": 1920, "h": 1080, "label": "Camera 3 · Isometric Rear-Quarter Shot", "url": "Camera Marker 03", "k": "win", "bg": "#1a1428" }
+    ]
+  },
+  "obstacle-adventure": {
+    "layout": "wins",
+    "items": [
+      {
+        "src": "assets/img/obstacle-adventure/gameplay.mp4",
+        "w": 1920,
+        "h": 1080,
+        "label": "Full Gameplay Walkthrough · Environment, Obstacles & End UI",
+        "url": "Unreal Engine 5.8 · Gameplay Capture",
+        "k": "video",
+        "bg": "#1a1428"
+      }
+    ]
+  }
 };
 
 function frame(s, mini) {
-  const img = `<img src="${s.src}" alt="${esc(s.label)}" width="${s.w}" height="${s.h}" loading="lazy">`;
+  const isVid = s.k === "video";
+  const media = isVid
+    ? `<video src="${s.src}"${s.poster ? ` poster="${s.poster}"` : ""} autoplay loop muted playsinline preload="metadata"></video>`
+    : `<img src="${s.src}" alt="${esc(s.label)}" width="${s.w}" height="${s.h}" loading="lazy">`;
   const hh = s.k === "phone" ? (s.w > 600 ? Math.min(Math.max(s.h, s.w * 1.7), s.w * 2.1) : s.w * 19 / 9) : Math.min(s.h, s.w * .7);
-  const lb = s.k === "phone" && s.w <= 600 ? "phone" : "win";
-  const scr = `<div class="screen${mini ? "" : " scroll"}"${mini ? "" : ` data-full="${s.src}" data-k="${lb}"`} style="--ar:${s.w}/${Math.round(hh)};--sbg:${s.bg || "#fff"}">${img}</div>`;
+  const lb = isVid ? "video" : (s.k === "phone" && s.w <= 600 ? "phone" : "win");
+  const scr = `<div class="screen${mini ? "" : " scroll"}"${mini ? "" : ` data-full="${s.src}" data-k="${lb}"`} style="--ar:${s.w}/${Math.round(hh)};--sbg:${s.bg || "#fff"}">${media}</div>`;
   const dev = s.k === "phone" ? `<div class="pbody"><i class="notch"></i>${scr}</div>` : `<div class="win"><div class="bar"><i></i><i></i><i></i><span>${esc(s.url)}</span></div>${scr}</div>`;
   return `<figure class="dev ${s.k}">${dev}${mini ? "" : `<figcaption>${esc(s.label)}</figcaption>`}</figure>`;
 }
@@ -137,7 +232,9 @@ function cardHTML(p, idx) {
     { fx: "-24px", fy: "-44px", fr: "3.5deg" },
     { fx: "34px", fy: "-58px", fr: "-4deg" },
     { fx: "-32px", fy: "-50px", fr: "-3deg" },
-    { fx: "26px", fy: "-46px", fr: "5deg" }
+    { fx: "26px", fy: "-46px", fr: "5deg" },
+    { fx: "-26px", fy: "-54px", fr: "-3.5deg" },
+    { fx: "28px", fy: "-48px", fr: "4deg" }
   ];
   const fl = floats[idx % floats.length];
   return `<article class="card work tilt relic-float" data-type="${p.type}" data-tag="${esc(p.cat.split(" · ")[0])}" data-cursor="View ↗" style="--fx:${fl.fx};--fy:${fl.fy};--fr:${fl.fr};--idx:${idx}">
@@ -174,7 +271,7 @@ function home() {
   <figure class="polaroid about-photo-set"><img src="assets/img/profile-formal.webp" alt="Nadhira Farra speaking at a campus event" width="520" height="650" loading="lazy"><figcaption>Nadhira Farra</figcaption></figure>
   <div class="about-copy-set">
     <span class="eyebrow">About</span><h2>A Little About Me</h2>
-    <p>I love turning complex ideas into simple, meaningful experiences. Curious about how people think, interact, and connect with technology, I enjoy exploring the sweet spot between thoughtful design, visual creativity, and functional development. From crafting intuitive interfaces to bringing ideas to life through code, I believe great digital experiences go beyond how they look. They're about how they feel, work, and what they make possible.</p>
+    <p>I love turning complex ideas into simple, meaningful experiences. Curious about how people think, feel, and interact with technology, my main passion is UI/UX design, where I get to craft intuitive and human-centered interfaces. At the same time, my background in software development helps me understand how things work behind the scenes, so every design I create is not only thoughtful, but also practical to build.</p>
     <p><strong>Interested in:</strong></p><ul class="chips"><li>User Research</li><li>UI/UX Design</li><li>Web/App Development</li></ul>
   </div>
 </div></div></section>
@@ -185,7 +282,6 @@ function home() {
     <h3>Applied Bachelor’s Degree in Software Engineering Technology (D-IV)</h3>
     <p class="edinst"><strong>Universitas Gadjah Mada</strong>, Vocational College</p>
     <p><span class="pill">Jul 2024 – Present</span></p>
-    <p class="muted">Currently pursuing an applied bachelor’s degree with a focus on software engineering, digital product development, and technology.</p>
   </div>
   <div class="ids id-drop-stage" data-cursor="Click me"><div class="swing id-drop-card">
     <svg class="strap" viewBox="0 0 120 96" aria-hidden="true"><path d="M16 0 L34 0 L66 70 L52 76Z" fill="var(--primary)" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/><path d="M104 0 L86 0 L54 70 L68 76Z" fill="var(--primary)" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/><rect x="48" y="66" width="24" height="26" rx="7" fill="var(--lilac)" stroke="var(--text)" stroke-width="2"/></svg>
@@ -379,7 +475,7 @@ ${p.features ? `<h2>Key Features</h2>${ul(p.features)}` : ""}
 ${p.stack ? `<h2>Technology Stack</h2><ul class="chips">${p.stack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 <h2>${p.showTitle || "Design Showcase"}</h2>
 ${gallery(p)}
-<h2>Project ${p.links.length > 1 ? "Links" : "Link"}</h2><p>${lk}</p>
+${p.links.length ? `<h2>Project ${p.links.length > 1 ? "Links" : "Link"}</h2><p>${lk}</p>` : ""}
 ${p.note ? `<div class="note">${esc(p.note)}</div>` : ""}
 <div class="pnav"><span>${prev ? `<a class="btn s" href="#p-${prev.id}">← ${prev.t}</a>` : ""}</span><span>${next ? `<a class="btn s" href="#p-${next.id}">${next.t} →</a>` : ""}</span></div></div>`;
   window.scrollTo(0, 0);
@@ -1192,16 +1288,18 @@ function initMobileGlassNavbar() {
   if (!window.__xiMobNavListenersBound) {
     window.__xiMobNavListenersBound = true;
 
-    document.addEventListener("click", (e) => {
-      const activeRoot = document.getElementById("xi-mob-nav-root");
-      const activeSheet = activeRoot?.querySelector(".xi-mob-sheet");
-      const activeBurger = activeRoot?.querySelector(".xi-mob-burger-btn");
-      if (activeSheet?.classList.contains("open") && !activeRoot.contains(e.target)) {
-        activeSheet.classList.remove("open");
-        activeBurger?.classList.remove("open");
-        activeBurger?.setAttribute("aria-expanded", "false");
-      }
-    });
+document.addEventListener("click", e => {
+  const s = e.target.closest && e.target.closest(".scroll");
+  if (s) {
+    const b = document.createElement("div");
+    b.className = "lb " + (s.dataset.k === "phone" ? "ph" : "");
+    b.innerHTML = s.dataset.k === "video"
+      ? `<video src="${s.dataset.full}" controls autoplay loop playsinline></video>`
+      : `<img src="${s.dataset.full}" alt="">`;
+    b.onclick = ev => { if (ev.target === b) b.remove(); };
+    document.body.appendChild(b);
+  }
+});
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
