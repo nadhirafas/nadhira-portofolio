@@ -1844,7 +1844,8 @@ em.mark {
   transform: translateY(-4px);
 }
 
-.work .thumb .screen img {
+.work .thumb .screen img,
+.work .thumb .screen video {
   transition: transform 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.3s ease;
   will-change: transform;
 }
@@ -1855,7 +1856,8 @@ em.mark {
   transform: translateY(var(--img-pan, -24%));
 }
 
-.work.wireframe-mode .thumb .screen img {
+.work.wireframe-mode .thumb .screen img,
+.work.wireframe-mode .thumb .screen video {
   filter: grayscale(1) contrast(1.35) brightness(0.92);
 }
 
@@ -1893,6 +1895,53 @@ em.mark {
   color: #fff;
   border-color: #38bdf8;
   transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  #work {
+    overflow-x: clip;
+  }
+
+  #work .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  #cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #cards .card.work {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .work::before {
+    right: 12px;
+    top: -12px;
+    font-size: 0.72rem;
+    padding: 3px 11px;
+    max-width: calc(100% - 24px);
+  }
+
+  .work:hover::before,
+  .work.is-mobile-active::before,
+  .work.is-mobile-focus::before {
+    transform: rotate(2deg) scale(1);
+  }
+
+  .xi-wf-toggle {
+    right: 10px;
+    bottom: 8px;
+  }
 }
 
 /* =========================================================================
