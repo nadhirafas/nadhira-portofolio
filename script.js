@@ -300,7 +300,7 @@ function home() {
   <div class="work-shockwave" aria-hidden="true"></div>
   <span class="eyebrow">Selected Works</span><h2>Projects</h2>
   <p class="muted">Design projects come first, followed by development projects that show I can build what I design. Hover or tap any artifact to scan &amp; inspect.</p>
-  <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="ui">UX/UI Design</button><button data-f="dev">Development</button></div>
+  <div class="filters" id="filters"><button class="on" data-f="all">All</button><button class="on" data-f="ui">UX/UI Design</button><button data-f="dev">Development</button><button data-f="3d">3D &amp; Game</button></div>
   <div class="grid2" id="cards">${P.map((p, idx) => cardHTML(p, idx)).join("")}</div>
 </div></section>
 
@@ -413,7 +413,6 @@ ${typeof creative === "function" ? creative() : ""}
     document.querySelectorAll(".xi-sec").forEach(s => s.classList.add("sec-in", "is-docked"));
   }
 
-  // Interaksi magnetik pada orbs & parallax pada cincin orbit
   const arena = $("#rift-arena");
   const orbs = document.querySelectorAll(".float-orb");
   const rings = document.querySelectorAll(".r-ring");

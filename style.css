@@ -869,6 +869,23 @@ em.mark {
   50%      { transform: perspective(1100px) translateY(-6px) rotateX(0.8deg) rotateY(-0.8deg); }
 }
 
+@keyframes polaroidClickSpin {
+  0%   { transform: perspective(800px) rotateY(0deg) rotateZ(-3deg) scale(1); }
+  30%  { transform: perspective(800px) rotateY(195deg) rotateZ(5deg) scale(1.08) translateY(-10px); }
+  65%  { transform: perspective(800px) rotateY(375deg) rotateZ(-4deg) scale(1.04) translateY(-4px); }
+  85%  { transform: perspective(800px) rotateY(356deg) rotateZ(3.5deg) scale(1.01); }
+  100% { transform: perspective(800px) rotateY(360deg) rotateZ(2.5deg) scale(1); }
+}
+
+@keyframes polaroidClickWiggle {
+  0%   { transform: rotate(2.5deg) scale(1); }
+  20%  { transform: rotate(-10deg) scale(1.07) translateY(-8px); }
+  45%  { transform: rotate(8deg) scale(1.05) translateY(-5px); }
+  70%  { transform: rotate(-5deg) scale(1.02); }
+  88%  { transform: rotate(2deg) scale(1.01); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+
 .band.about {
   position: relative;
   border-radius: 30px;
@@ -971,7 +988,9 @@ em.mark {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28), 0 0 32px color-mix(in srgb, var(--primary) 22%, transparent);
   transform: rotate(-3deg);
   cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  user-select: none;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.35s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
 .polaroid:hover {
@@ -982,40 +1001,76 @@ em.mark {
     0 0 30px color-mix(in srgb, var(--primary) 42%, transparent);
 }
 
+.polaroid:active {
+  transform: scale(0.95) rotate(-1deg);
+}
+
 .polaroid.is-flipped-tilt {
-  transform: translateY(-4px) rotate(3deg) scale(1.04);
+  transform: translateY(-4px) rotate(2.5deg) scale(1.03);
+  border-color: #c084fc;
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.42),
+    0 0 36px color-mix(in srgb, #c084fc 45%, transparent);
+  animation: polaroidClickSpin 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid.is-unflipped-wiggle {
+  animation: polaroidClickWiggle 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .polaroid::before {
   content: "";
   position: absolute;
-  top: -14px;
+  top: -12px;
   left: 50%;
-  width: 84px;
-  height: 26px;
-  margin-left: -42px;
-  background: var(--lilac);
-  border: 2px solid var(--text);
+  width: 86px;
+  height: 24px;
+  margin-left: -43px;
+  z-index: 3;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.92), rgba(243, 198, 105, 0.88));
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(180, 130, 40, 0.45);
   border-radius: 6px;
-  transform: rotate(4deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  transform: rotate(3.5deg);
+  transition: transform 0.35s ease, background 0.3s ease;
 }
 
+.polaroid.is-flipped-tilt::before {
+  transform: rotate(-4deg) scale(1.04);
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.9), rgba(147, 51, 234, 0.85));
+  border-color: rgba(88, 28, 135, 0.45);
+}
 .polaroid img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
   border-radius: 148px 148px 12px 12px;
+  transition: filter 0.35s ease;
+}
+
+.polaroid.is-flipped-tilt img {
+  filter: contrast(1.04) saturate(1.08);
 }
 
 .polaroid figcaption {
+  position: relative;
+  z-index: 2;
   margin-top: 10px;
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .82rem;
   font-weight: 700;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
 }
 
-/* Animasi Masuk Section About */
+.polaroid.is-flipped-tilt figcaption {
+  color: #c084fc;
+  letter-spacing: 0.04em;
+}
+
 #about .about-photo-set {
   opacity: 0;
   transform: translateX(-65px) rotate(-6deg) scale(0.94);
@@ -1034,7 +1089,6 @@ em.mark {
   transform: translateX(0) rotate(0deg) scale(1);
 }
 
-/* Interaksi Hover pada Chips "Interested in" */
 #about .chips li {
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
@@ -1052,12 +1106,14 @@ em.mark {
     grid-template-columns: 1fr;
     row-gap: 1.8rem;
     text-align: center;
+    justify-items: center;
   }
 
   .about > *,
   .about > .polaroid {
     grid-column: 1;
     grid-row: auto;
+    justify-self: center;
   }
 
   .about > .polaroid {
@@ -1065,7 +1121,29 @@ em.mark {
     margin-inline: auto;
   }
 
-  .about > .eyebrow {
+  .about .eyebrow {
+    justify-self: center;
+    margin-inline: auto;
+  }
+
+  .about-copy-set h2 {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .about-copy-set h2::after {
+    margin: 10px auto 16px !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    background-position: center !important;
+  }
+
+  .about svg,
+  .about .squiggle,
+  .about [class*="wave"] {
+    display: block;
+    margin-inline: auto;
     justify-self: center;
   }
 
@@ -1073,7 +1151,6 @@ em.mark {
     justify-content: center;
   }
 }
-
 /* =========================================================================
 5. EDUCATION — HANGING & 3D FLIP STUDENT CARD
    ========================================================================= */
@@ -3180,6 +3257,18 @@ html.hero-unleashed .stage .roll { animation: rollRiseSet 0.8s cubic-bezier(0.22
   .cw-gd .d2 { grid-column: 4 / 7; grid-row: 1; margin-top: 36px; }
   .cw-gd .d3 { grid-column: 1 / 4; grid-row: 2; }
   .cw-gd .cw-blurb { grid-column: 4 / 7; grid-row: 2; margin-top: 0; }
+  .about-copy .wave,
+  .about-copy svg {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+}
+@media (max-width: 900px) {
+  .about-copy {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3342,7 +3431,6 @@ html.hero-unleashed .stage .roll { animation: rollRiseSet 0.8s cubic-bezier(0.22
     margin-bottom: 14px !important;
   }
 
-  /* Tampilkan URL tautan agar tetap terbaca jika dicetak */
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.78em;
