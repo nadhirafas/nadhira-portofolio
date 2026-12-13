@@ -3279,3 +3279,74 @@ html.hero-unleashed .stage .roll { animation: rollRiseSet 0.8s cubic-bezier(0.22
     animation: none;
   }
 }
+/* =========================================================================
+   PRINT / SAVE AS PDF OVERRIDES
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  /* Sembunyikan navbar melayang & elemen dekorasi pengganggu */
+  header,
+  nav,
+  .navbar,
+  .nav,
+  .card-cursor-glow,
+  .cursor-glow,
+  button.theme-toggle,
+  .theme-btn {
+    display: none !important;
+  }
+
+  /* Paksa semua section & card yang tersembunyi animasi agar tampil penuh */
+  section,
+  .band,
+  .band.about,
+  .about-photo-set,
+  .about-copy-set,
+  .card,
+  .rv,
+  .sec-in,
+  [class*="reveal"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transform-style: flat !important;
+  }
+
+  /* Cegah card proyek/experience terpotong di tengah perpindahan halaman */
+  .band,
+  .card,
+  .polaroid,
+  article,
+  .project-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    border: 1.5px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Tampilkan URL tautan agar tetap terbaca jika dicetak */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.78em;
+    color: #475569;
+    word-break: break-all;
+  }
+}
