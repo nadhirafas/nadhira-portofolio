@@ -1481,3 +1481,135 @@ initProjectsSmoothGlide();
 initProjectCard3DTilt();
 initDesignCodePlayground();
 initMobileGlassNavbar();
+
+/* =========================================================================
+   CELESTIAL DEPTH PARALLAX SCROLLING ENGINE
+   ========================================================================= */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let currentScroll = window.scrollY;
+  let smoothScroll = currentScroll;
+
+  window.addEventListener("scroll", () => {
+    currentScroll = window.scrollY;
+  }, { passive: true });
+
+  function updateScrollParallax() {
+    // Lerp (interpolasi halus) agar gerakan scroll terasa seperti mentega (butter-smooth)
+    smoothScroll += (currentScroll - smoothScroll) * 0.12;
+    const vh = window.innerHeight || 800;
+
+    // 1. Background Nebula bergerak sangat pelan
+    const nebula = document.querySelector(".xi-nebula");
+    if (nebula) {
+      nebula.style.transform = `translate3d(0, ${(-smoothScroll * 0.08).toFixed(2)}px, 0)`;
+    }
+
+    // 2. Parallax pada Hero Section (aktif saat area atas masih terlihat)
+    if (smoothScroll < vh * 1.4) {
+      const hero = document.querySelector(".hero, #top");
+      if (hero) {
+        const orbit = hero.querySelector(".orbit, .rings, svg");
+        const title = hero.querySelector("h1, .hero-title");
+        const portrait = hero.querySelector(".portrait, .hero-img, img");
+        const badge = hero.querySelector(".pill, .tag, .badge");
+
+        const fadeProgress = Math.max(0, 1 - smoothScroll / (vh * 0.95));
+
+        if (orbit) {
+          orbit.style.transform = `translate3d(0, ${(smoothScroll * 0.22).toFixed(2)}px, 0) rotate(${(smoothScroll * 0.035).toFixed(2)}deg)`;
+        }
+        if (title) {
+          title.style.transform = `translate3d(0, ${(-smoothScroll * 0.16).toFixed(2)}px, 0)`;
+          title.style.opacity = fadeProgress.toFixed(3);
+        }
+        if (portrait) {
+          portrait.style.transform = `translate3d(0, ${(smoothScroll * 0.11).toFixed(2)}px, 0)`;
+        }
+        if (badge) {
+          badge.style.transform = `translate3d(0, ${(-smoothScroll * 0.08).toFixed(2)}px, 0) rotate(-6deg)`;
+        }
+      }
+    }
+
+    requestAnimationFrame(updateScrollParallax);
+  }
+
+  requestAnimationFrame(updateScrollParallax);
+})();
+
+/* =========================================================================
+   XIANXIA IMMORTAL REALM — MULTI-LAYER CLOUD & HERO PARALLAX ENGINE
+   ========================================================================= */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const cloudLayers = document.querySelectorAll(".xi-xianxia-clouds .xi-cloud-layer");
+  let targetScroll = window.scrollY;
+  let smoothScroll = targetScroll;
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+  let currentMouseX = 0;
+  let currentMouseY = 0;
+  let clock = 0;
+
+  window.addEventListener("scroll", () => {
+    targetScroll = window.scrollY;
+  }, { passive: true });
+
+  window.addEventListener("mousemove", e => {
+    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  function animateCelestialRealm() {
+    clock += 0.012;
+    smoothScroll += (targetScroll - smoothScroll) * 0.1;
+    currentMouseX += (targetMouseX - currentMouseX) * 0.06;
+    currentMouseY += (targetMouseY - currentMouseY) * 0.06;
+
+    // 1. Gerakkan 3 lapis awan Xianxia (Scroll + Ambient Drift + Mouse)
+    cloudLayers.forEach((layer, idx) => {
+      const speed = parseFloat(layer.dataset.speed || "0.2");
+      const driftAmp = parseFloat(layer.dataset.drift || "20");
+
+      const ambientX = Math.sin(clock + idx * 1.4) * driftAmp;
+      const ambientY = Math.cos(clock * 0.8 + idx) * (driftAmp * 0.25);
+
+      const scrollShiftY = -(smoothScroll * speed * 0.22);
+      const mouseShiftX = currentMouseX * (speed * 42);
+      const mouseShiftY = currentMouseY * (speed * 26);
+
+      const x = ambientX + mouseShiftX;
+      const y = ambientY + scrollShiftY + mouseShiftY;
+
+      layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    });
+
+    // 2. Parallax kedalaman ringan pada elemen Hero saat scroll ke bawah
+    const vh = window.innerHeight || 800;
+    if (smoothScroll < vh * 1.3) {
+      const hero = document.querySelector(".hero, #top");
+      if (hero) {
+        const orbit = hero.querySelector(".orbit, .rings, svg");
+        const title = hero.querySelector("h1, .hero-title");
+        const portrait = hero.querySelector(".portrait, .hero-img, img");
+
+        if (orbit) {
+          orbit.style.transform = `translate3d(0, ${(smoothScroll * 0.18).toFixed(2)}px, 0) rotate(${(smoothScroll * 0.03).toFixed(2)}deg)`;
+        }
+        if (title) {
+          title.style.transform = `translate3d(0, ${(-smoothScroll * 0.14).toFixed(2)}px, 0)`;
+        }
+        if (portrait) {
+          portrait.style.transform = `translate3d(0, ${(smoothScroll * 0.09).toFixed(2)}px, 0)`;
+        }
+      }
+    }
+
+    requestAnimationFrame(animateCelestialRealm);
+  }
+
+  requestAnimationFrame(animateCelestialRealm);
+})();
